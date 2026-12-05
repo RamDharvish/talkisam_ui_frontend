@@ -1,10 +1,6 @@
-const configuredApiUrl = import.meta.env.VITE_API_URL?.trim()
+import { API_BASE_URL } from '../config/defaultValues'
 
-export const API_BASE_URL = configuredApiUrl
-  ? configuredApiUrl.replace(/\/$/, '')
-  : import.meta.env.DEV
-    ? 'http://localhost:5000'
-    : ''
+export { API_BASE_URL }
 
 const TOKEN_STORAGE_KEY = 'Talkisam-token'
 
@@ -39,10 +35,6 @@ export function resolveImageUrl(imagePath) {
 }
 
 export async function apiRequest(endpoint, { method = 'GET', body, token } = {}) {
-  if (!API_BASE_URL) {
-    throw new Error('API URL is not configured. Set VITE_API_URL in your deployment environment.')
-  }
-
   const authToken = token !== undefined ? token : getStoredToken()
   const isFormData = typeof FormData !== 'undefined' && body instanceof FormData
 
